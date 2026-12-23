@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>diecksleo-design – Apps, Games & Tools</title><style>
+<title>diecksleo-design – 7 Apps, Games & Tools</title><style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{margin:0;background:radial-gradient(circle at top,#1e1b4b,#090d16 65%);color:#f8fafc;min-height:100vh;padding:28px 16px}
 .wrap{max-width:680px;margin:0 auto}
@@ -10,7 +10,7 @@ h1{margin:0;font-size:2.1rem;font-weight:900;background:linear-gradient(90deg,#f
 .hero p{color:#94a3b8;font-size:1rem;margin:8px 0 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{display:block;text-decoration:none;color:inherit;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:20px;transition:.2s;backdrop-filter:blur(10px)}
+.card{display:block;text-decoration:none;color:inherit;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:20px;transition:.2s;backdrop-filter:blur(10px);cursor:pointer}
 .card:hover{transform:translateY(-3px);border-color:#a855f7;box-shadow:0 12px 28px rgba(168,85,247,.2)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .ico{font-size:2rem}
@@ -20,13 +20,24 @@ h1{margin:0;font-size:2.1rem;font-weight:900;background:linear-gradient(90deg,#f
 .cta{display:block;text-align:center;margin-top:24px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-weight:800;text-decoration:none;font-size:1rem}
 footer{text-align:center;margin-top:28px;color:#64748b;font-size:.82rem}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="badge">✨ OFFIZIELLES PORTFOLIO</div><h1>diecksleo-design</h1><p>Kostenlose Web-Apps, Multiplayer-Games &amp; smarte Finanz-Tools – direkt im Browser.</p></div>
+<div class="hero"><div class="badge">✨ OFFIZIELLES PORTFOLIO</div><h1>diecksleo-design</h1><p>7 kostenlose Web-Apps, Multiplayer-Games &amp; smarte Finanz-Tools – direkt im Browser.</p></div>
 <div class="grid">
 <a class="card" href="/Arena/"><div class="top"><span class="ico">🎮</span><span class="tag">MULTIPLAYER</span></div><h2>2-Spieler Party-Arena</h2><p>Zockt gemeinsam auf einem Handy – mit Splitscreen, Soundeffekten und Highscore-Jagd.</p></a>
 <a class="card" href="/Gl-cksrad/"><div class="top"><span class="ico">🎡</span><span class="tag">ENTERTAINMENT</span></div><h2>Entscheidungs-Glücksrad</h2><p>Kein Streit mehr bei Essen, Filmwahl oder Haushalt – mit Klick-Sound &amp; eigenen Feldern.</p></a>
-<a class="card" href="/-stundensatzrechner/"><div class="top"><span class="ico">💼</span><span class="tag">FINANZEN</span></div><h2>Stundensatz-Rechner</h2><p>Berechne in 30 Sekunden deinen fairen Netto-Stundensatz inkl. Steuern, Fixkosten &amp; PDF-Export.</p></a>
+<a class="card" href="/-geheimcode/"><div class="top"><span class="ico">🔐</span><span class="tag">PRIVACY</span></div><h2>Geheimcode-Tresor</h2><p>Verwandle Nachrichten mit deinem eigenen Geheimwort in unlesbare Codes für WhatsApp.</p></a>
+<div class="card" onclick="openAbo()"><div class="top"><span class="ico">📱</span><span class="tag">FIXKOSTEN</span></div><h2>Abo-Manager</h2><p>Behalte alle laufenden Abos im Blick und berechne deine echten Jahreskosten.</p></div>
+<a class="card" href="/-geldfresser/"><div class="top"><span class="ico">💸</span><span class="tag">FINANZ-CHECK</span></div><h2>Geldfresser-Rechner</h2><p>Entlarve, wie viele Tausend Euro dich kleine Alltags-Gewohnheiten in 10 Jahren kosten.</p></a>
+<a class="card" href="/-stundensatzrechner/"><div class="top"><span class="ico">💼</span><span class="tag">FREELANCE</span></div><h2>Stundensatz-Rechner</h2><p>Berechne in 30 Sekunden deinen fairen Netto-Stundensatz inkl. Steuern &amp; Fixkosten.</p></a>
 <a class="card" href="/Sparrechner/"><div class="top"><span class="ico">💰</span><span class="tag">BUDGET</span></div><h2>Sparziel-Rechner</h2><p>Gib Gehalt und Wunschziel ein und sieh sofort, in welchem Monat du dein Ziel erreichst.</p></a>
 </div>
 <a class="cta" href="https://buymeacoffee.com" target="_blank" rel="noopener">☕ Dir gefallen meine Projekte? Unterstütze meine Arbeit!</a>
-<footer>© 2026 diecksleo-design • Alle Apps 100 % kostenlos &amp; ohne Anmeldung</footer>
-</div></body></html>
+<footer>© 2026 diecksleo-design • Alle 7 Apps 100 % kostenlos &amp; ohne Anmeldung</footer>
+</div>
+<script>
+async function openAbo(){
+  try{
+    const r=await fetch('/abomanager/');
+    location.href=r.ok?'/abomanager/':'/-abomanager/';
+  }catch(e){location.href='/-abomanager/'}
+}
+</script></body></html>

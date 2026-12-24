@@ -1,73 +1,148 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>diecksleo-design – 9 Apps, Games &amp; Tools</title><style>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>diecksleo-AI – Lokaler ChatGPT-Klon</title>
+<style>
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:radial-gradient(circle at top,#1e1b4b,#090d16 65%);color:#f8fafc;min-height:100vh;padding:28px 16px}
-.wrap{max-width:680px;margin:0 auto}
-.hero{text-align:center;margin-bottom:22px}
-.badge{display:inline-block;background:rgba(139,92,246,.2);border:1px solid rgba(167,139,250,.4);color:#c4b5fd;padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:700;margin-bottom:10px}
-h1{margin:0;font-size:2.1rem;font-weight:900;background:linear-gradient(90deg,#fff,#c084fc,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#94a3b8;font-size:1rem;margin:8px 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
-.f-btn{background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.2);color:#94a3b8;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.2s}
-.f-btn:hover{background:rgba(255,255,255,.12);color:#fff}
-.f-btn.active{background:rgba(139,92,246,.25);border-color:#a855f7;color:#e9d5ff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.2);border-radius:20px;padding:20px;transition:.2s;backdrop-filter:blur(10px);cursor:pointer}
-.card:hover{transform:translateY(-3px);border-color:#a855f7;box-shadow:0 12px 28px rgba(168,85,247,.2)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ico{font-size:2rem}
-.tags{display:flex;gap:6px;align-items:center}
-.tag{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:12px;background:#0f172a;color:#38bdf8;border:1px solid #334155}
-.tag-hot{font-size:.65rem;font-weight:800;padding:4px 8px;border-radius:12px;background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
-.tag-new{font-size:.65rem;font-weight:800;padding:4px 8px;border-radius:12px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.4)}
-.card h2{margin:0 0 6px;font-size:1.15rem;color:#fff}
-.card p{margin:0;font-size:.88rem;color:#94a3b8;line-height:1.4}
-.go{display:inline-block;margin-top:14px;font-size:.8rem;font-weight:700;color:#c084fc;transition:.2s}
-.card:hover .go{transform:translateX(4px);color:#e9d5ff}
-.cta{display:block;text-align:center;margin-top:24px;padding:15px;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#0f172a;font-weight:800;text-decoration:none;font-size:1rem;transition:.2s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,158,11,.25)}
-footer{text-align:center;margin-top:28px;color:#64748b;font-size:.82rem}
-</style></head><body><div class="wrap">
-<div class="hero"><div class="badge">✨ OFFIZIELLES PORTFOLIO</div><h1>diecksleo-design</h1><p>9 kostenlose Web-Apps, lokale KI, Multiplayer-Games &amp; Finanz-Tools – direkt im Browser.</p></div>
+body{margin:0;background:#090d16;color:#f8fafc;display:flex;flex-direction:column;height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(30,41,59,.85);border-bottom:1px solid rgba(148,163,184,.2);backdrop-filter:blur(10px)}
+.title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.1rem}
+.badge{font-size:.7rem;padding:3px 9px;border-radius:12px;background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(167,139,250,.4)}
+.back{color:#94a3b8;text-decoration:none;font-size:.85rem;font-weight:700}
+#status-box{padding:14px 16px;background:rgba(30,41,59,.95);border-bottom:1px solid rgba(148,163,184,.2);text-align:center}
+.bar-wrap{width:100%;max-width:420px;height:8px;background:#0f172a;border-radius:99px;margin:8px auto 4px;overflow:hidden}
+#bar{height:100%;width:5%;background:linear-gradient(90deg,#a855f7,#38bdf8);transition:width .2s}
+#status-text{font-size:.82rem;color:#cbd5e1}
+#chat{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:0 auto}
+.msg{max-width:85%;padding:12px 16px;border-radius:18px;line-height:1.45;font-size:.95rem;white-space:pre-wrap;word-wrap:break-word}
+.user{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.2);color:#f1f5f9;border-bottom-left-radius:4px}
+.input-area{padding:12px 16px;background:rgba(15,23,42,.95);border-top:1px solid rgba(148,163,184,.2)}
+.input-wrap{max-width:760px;margin:0 auto;display:flex;gap:10px}
+input{flex:1;padding:13px 16px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:#1e293b;color:#fff;font-size:1rem;outline:none}
+input:focus{border-color:#a855f7}
+button{padding:0 18px;border-radius:14px;border:none;background:linear-gradient(135deg,#a855f7,#38bdf8);color:#090d16;font-weight:800;font-size:.95rem;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">🤖 diecksleo-AI <span class="badge">100% LOKAL</span></div>
+  <a class="back" href="/">← Portfolio</a>
+</header>
 
-<div class="filters">
-  <button class="f-btn active" onclick="filterApps('alle',this)">Alle (9)</button>
-  <button class="f-btn" onclick="filterApps('finanzen',this)">💰 Finanzen (4)</button>
-  <button class="f-btn" onclick="filterApps('games',this)">🎮 Games &amp; Spaß (2)</button>
-  <button class="f-btn" onclick="filterApps('tools',this)">🤖 KI &amp; Tools (3)</button>
+<div id="status-box">
+  <div id="status-text">Verbinde mit KI-Engine...</div>
+  <div class="bar-wrap"><div id="bar"></div></div>
 </div>
 
-<div class="grid">
-<a class="card" data-cat="tools" href="/ki-chat/"><div><div class="top"><span class="ico">🤖</span><div class="tags"><span class="tag-new">NEU</span><span class="tag">LOKALE KI</span></div></div><h2>diecksleo-AI Chat</h2><p>Dein eigener ChatGPT-Klon – läuft zu 100 % offline &amp; privat direkt auf deinem Gerät.</p></div><span class="go">KI starten →</span></a>
-<a class="card" data-cat="tools" href="/focus-os/"><div><div class="top"><span class="ico">⚡</span><div class="tags"><span class="tag-hot">BELIEBT</span><span class="tag">PRODUKTIVITÄT</span></div></div><h2>FocusOS Workspace</h2><p>All-in-One Dashboard mit Kanban-Board, Fokus-Timer, Notizblock &amp; Dark Mode.</p></div><span class="go">App öffnen →</span></a>
-<a class="card" data-cat="games" href="/Arena/"><div><div class="top"><span class="ico">🎮</span><div class="tag">MULTIPLAYER</span></div><h2>2-Spieler Party-Arena</h2><p>Zockt gemeinsam auf einem Handy – mit Splitscreen, Soundeffekten und Highscore-Jagd.</p></div><span class="go">Spiel starten →</span></a>
-<a class="card" data-cat="games" href="/Gl-cksrad/"><div><div class="top"><span class="ico">🎡</span><div class="tag">ENTERTAINMENT</span></div><h2>Entscheidungs-Glücksrad</h2><p>Kein Streit mehr bei Essen, Filmwahl oder Haushalt – mit Klick-Sound &amp; eigenen Feldern.</p></div><span class="go">Rad drehen →</span></a>
-<a class="card" data-cat="tools" href="/-geheimcode/"><div><div class="top"><span class="ico">🔐</span><div class="tag">PRIVACY</span></div><h2>Geheimcode-Tresor</h2><p>Verwandle Nachrichten mit deinem eigenen Geheimwort in unlesbare Codes für WhatsApp.</p></div><span class="go">Tresor öffnen →</span></a>
-<div class="card" data-cat="finanzen" onclick="openAbo()"><div><div class="top"><span class="ico">📱</span><div class="tag">FIXKOSTEN</span></div><h2>Abo-Manager</h2><p>Behalte alle laufenden Abos im Blick und berechne deine echten Jahreskosten.</p></div><span class="go">Abos checken →</span></div>
-<a class="card" data-cat="finanzen" href="/-geldfresser/"><div><div class="top"><span class="ico">💸</span><div class="tag">FINANZ-CHECK</span></div><h2>Geldfresser-Rechner</h2><p>Entlarve, wie viele Tausend Euro dich kleine Alltags-Gewohnheiten in 10 Jahren kosten.</p></div><span class="go">Rechner starten →</span></a>
-<a class="card" data-cat="finanzen" href="/-stundensatzrechner/"><div><div class="top"><span class="ico">💼</span><div class="tag">FREELANCE</span></div><h2>Stundensatz-Rechner</h2><p>Berechne in 30 Sekunden deinen fairen Netto-Stundensatz inkl. Steuern &amp; Fixkosten.</p></div><span class="go">Satz berechnen →</span></a>
-<a class="card" data-cat="finanzen" href="/Sparrechner/"><div><div class="top"><span class="ico">💰</span><div class="tag">BUDGET</span></div><h2>Sparziel-Rechner</h2><p>Gib Gehalt und Wunschziel ein und sieh sofort, in welchem Monat du dein Ziel erreichst.</p></div><span class="go">Ziel planen →</span></a>
+<div id="chat">
+  <div class="msg ai">Hallo! Ich bin deine eigene lokale KI. Sobald oben der Ladebalken fertig ist, kannst du mir schreiben!</div>
 </div>
 
-<a class="cta" href="https://buymeacoffee.com" target="_blank" rel="noopener">☕ Dir gefallen meine Projekte? Unterstütze meine Arbeit!</a>
-<footer>© 2026 diecksleo-design • Alle 9 Apps 100 % kostenlos &amp; ohne Anmeldung</footer>
+<div class="input-area">
+  <form class="input-wrap" id="form">
+    <input id="prompt" type="text" placeholder="Warte auf KI-Start..." autocomplete="off" disabled>
+    <button id="send" type="submit" disabled>Senden</button>
+  </form>
 </div>
-<script>
-function filterApps(cat,btn){
-  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.card').forEach(c=>{
-    c.style.display=(cat==='alle'||c.dataset.cat===cat)?'flex':'none';
-  });
-}
-async function openAbo(){
-  try{
-    const r=await fetch('/abomanager/');
-    location.href=r.ok?'/abomanager/':'/-abomanager/';
-  }catch(e){
-    location.href='/abomanager/';
+
+<script type="module">
+const bar = document.getElementById("bar");
+const statusText = document.getElementById("status-text");
+const statusBox = document.getElementById("status-box");
+const chat = document.getElementById("chat");
+const form = document.getElementById("form");
+const input = document.getElementById("prompt");
+const sendBtn = document.getElementById("send");
+
+let generator;
+let TextStreamerClass;
+const messages = [
+  { role: "system", content: "Du bist diecksleo-AI, ein hilfreicher KI-Assistent. Antworte kurz und freundlich auf Deutsch." }
+];
+
+async function initAI() {
+  try {
+    statusText.textContent = "Lade KI-Bibliothek...";
+    const lib = ["https://", "cdn.jsdelivr.net", "/npm/", "@huggingface/", "transformers@3.4.0"].join("");
+    const mod = await import(lib);
+    TextStreamerClass = mod.TextStreamer;
+
+    statusText.textContent = "Lade KI-Gehirn (einmalig)...";
+    generator = await mod.pipeline("text-generation", "HuggingFaceTB/SmolLM2-360M-Instruct", {
+      dtype: "q4",
+      progress_callback: (p) => {
+        if (p.status === "progress" && p.progress) {
+          const pct = Math.round(p.progress);
+          bar.style.width = pct + "%";
+          statusText.textContent = `Lade KI-Modell (${pct}%)...`;
+        }
+      }
+    });
+
+    statusBox.style.display = "none";
+    input.disabled = false;
+    sendBtn.disabled = false;
+    input.placeholder = "Frag die KI etwas...";
+    input.focus();
+  } catch (err) {
+    bar.style.background = "#ef4444";
+    bar.style.width = "100%";
+    statusText.textContent = "Hinweis: " + err.message;
   }
 }
-</script></body></html>
+
+function addMsg(text, cls) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  return div;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text || !generator) return;
+
+  input.value = "";
+  input.disabled = true;
+  sendBtn.disabled = true;
+
+  addMsg(text, "user");
+  messages.push({ role: "user", content: text });
+
+  const aiBubble = addMsg("...", "ai");
+  let fullReply = "";
+
+  const streamer = new TextStreamerClass(generator.tokenizer, {
+    skip_prompt: true,
+    skip_special_tokens: true,
+    callback_function: (token) => {
+      fullReply += token;
+      aiBubble.textContent = fullReply;
+      chat.scrollTop = chat.scrollHeight;
+    }
+  });
+
+  await generator(messages, {
+    max_new_tokens: 250,
+    temperature: 0.7,
+    do_sample: true,
+    streamer
+  });
+
+  messages.push({ role: "assistant", content: fullReply });
+  input.disabled = false;
+  sendBtn.disabled = false;
+  input.focus();
+});
+
+initAI();
+</script>
+</body>
+</html>

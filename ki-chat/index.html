@@ -34,12 +34,12 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </header>
 
 <div id="status-box">
-  <div id="status-text">Lade KI-Gehirn (einmalig)...</div>
+  <div id="status-text">Lade kompaktes iPhone-KI-Modell...</div>
   <div class="bar-wrap"><div id="bar"></div></div>
 </div>
 
 <div id="chat">
-  <div class="msg ai">Hallo! Ich bin deine eigene lokale KI. Sobald oben der Ladebalken fertig ist, kannst du mir schreiben!</div>
+  <div class="msg ai">Hallo! Ich bin deine lokale KI. Sobald der Ladebalken oben fertig ist, kannst du loslegen!</div>
 </div>
 
 <div class="input-area">
@@ -50,7 +50,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </div>
 
 <script type="module">
-import { pipeline, TextStreamer } from "https://jsdelivr.net";
+import { pipeline, TextStreamer, env } from "https://jsdelivr.net";
+
+env.backends.onnx.wasm.numThreads = 1;
 
 const bar = document.getElementById("bar");
 const statusText = document.getElementById("status-text");
@@ -62,12 +64,12 @@ const sendBtn = document.getElementById("send");
 
 let generator;
 const messages = [
-  { role: "system", content: "Du bist diecksleo-AI, ein hilfreicher KI-Assistent. Antworte kurz und freundlich auf Deutsch." }
+  { role: "system", content: "Du bist diecksleo-AI, ein hilfreicher Assistent. Antworte kurz und klar auf Deutsch." }
 ];
 
 async function initAI() {
   try {
-    generator = await pipeline("text-generation", "HuggingFaceTB/SmolLM2-360M-Instruct", {
+    generator = await pipeline("text-generation", "HuggingFaceTB/SmolLM2-135M-Instruct", {
       dtype: "q4",
       progress_callback: (p) => {
         if (p.status === "progress" && p.progress) {
@@ -125,7 +127,7 @@ form.addEventListener("submit", async (e) => {
   });
 
   await generator(messages, {
-    max_new_tokens: 250,
+    max_new_tokens: 180,
     temperature: 0.7,
     do_sample: true,
     streamer

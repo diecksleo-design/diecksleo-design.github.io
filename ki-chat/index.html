@@ -34,7 +34,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </header>
 
 <div id="status-box">
-  <div id="status-text">Lade kompaktes iPhone-KI-Modell...</div>
+  <div id="status-text">Lade kompaktes KI-Modell...</div>
   <div class="bar-wrap"><div id="bar"></div></div>
 </div>
 
@@ -50,7 +50,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </div>
 
 <script type="module">
-import { pipeline, TextStreamer, env } from "https://jsdelivr.net";
+const lib = ["https://", "cdn.jsdelivr.net", "/npm/", "@huggingface/", "transformers@3.4.0", "/dist/", "transformers.min.js"].join("");
+const { pipeline, TextStreamer, env } = await import(lib);
 
 env.backends.onnx.wasm.numThreads = 1;
 

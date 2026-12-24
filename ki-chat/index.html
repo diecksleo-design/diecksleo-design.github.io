@@ -67,7 +67,8 @@ const messages = [
 async function initAI() {
   try {
     statusText.textContent = "Lade KI-Bibliothek...";
-    const mod = await import("https://esm.sh");
+    const cdnUrl = "https://jsdelivr.net" + "@huggingface/transformers@3.4.0";
+    const mod = await import(cdnUrl);
     TextStreamerClass = mod.TextStreamer;
 
     statusText.textContent = "Lade KI-Gehirn (einmalig)...";

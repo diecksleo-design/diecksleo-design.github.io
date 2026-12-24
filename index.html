@@ -30,7 +30,12 @@ h1{margin:0;font-size:2.1rem;font-weight:900;background:linear-gradient(90deg,#f
 .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(245,158,11,.25)}
 footer{text-align:center;margin-top:28px;color:#64748b;font-size:.82rem}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="badge">✨ OFFIZIELLES PORTFOLIO</div><h1>diecksleo-design</h1><p>9 kostenlose Web-Apps, lokale KI, Multiplayer-Games &amp; Finanz-Tools – direkt im Browser.</p></div>
+
+<div class="hero">
+  <div class="badge">✨ OFFIZIELLES PORTFOLIO</div>
+  <h1>diecksleo-design</h1>
+  <p>9 kostenlose Web-Apps, lokale KI, Multiplayer-Games &amp; Finanz-Tools – direkt im Browser.</p>
+</div>
 
 <div class="filters">
   <button class="f-btn active" onclick="filterApps('alle',this)">Alle (9)</button>
@@ -40,15 +45,88 @@ footer{text-align:center;margin-top:28px;color:#64748b;font-size:.82rem}
 </div>
 
 <div class="grid">
-<a class="card" data-cat="tools" href="/ki-chat/"><div><div class="top"><span class="ico">🤖</span><div class="tags"><span class="tag-new">NEU</span><span class="tag">LOKALE KI</span></div></div><h2>diecksleo-AI Chat</h2><p>Dein eigener ChatGPT-Klon – läuft zu 100 % offline &amp; privat direkt auf deinem Gerät.</p></div><span class="go">KI starten →</span></a>
-<a class="card" data-cat="tools" href="/focus-os/"><div><div class="top"><span class="ico">⚡</span><div class="tags"><span class="tag-hot">BELIEBT</span><span class="tag">PRODUKTIVITÄT</span></div></div><h2>FocusOS Workspace</h2><p>All-in-One Dashboard mit Kanban-Board, Fokus-Timer, Notizblock &amp; Dark Mode.</p></div><span class="go">App öffnen →</span></a>
-<a class="card" data-cat="games" href="/Arena/"><div><div class="top"><span class="ico">🎮</span><div class="tag">MULTIPLAYER</span></div><h2>2-Spieler Party-Arena</h2><p>Zockt gemeinsam auf einem Handy – mit Splitscreen, Soundeffekten und Highscore-Jagd.</p></div><span class="go">Spiel starten →</span></a>
-<a class="card" data-cat="games" href="/Gl-cksrad/"><div><div class="top"><span class="ico">🎡</span><div class="tag">ENTERTAINMENT</span></div><h2>Entscheidungs-Glücksrad</h2><p>Kein Streit mehr bei Essen, Filmwahl oder Haushalt – mit Klick-Sound &amp; eigenen Feldern.</p></div><span class="go">Rad drehen →</span></a>
-<a class="card" data-cat="tools" href="/-geheimcode/"><div><div class="top"><span class="ico">🔐</span><div class="tag">PRIVACY</span></div><h2>Geheimcode-Tresor</h2><p>Verwandle Nachrichten mit deinem eigenen Geheimwort in unlesbare Codes für WhatsApp.</p></div><span class="go">Tresor öffnen →</span></a>
-<div class="card" data-cat="finanzen" onclick="openAbo()"><div><div class="top"><span class="ico">📱</span><div class="tag">FIXKOSTEN</span></div><h2>Abo-Manager</h2><p>Behalte alle laufenden Abos im Blick und berechne deine echten Jahreskosten.</p></div><span class="go">Abos checken →</span></div>
-<a class="card" data-cat="finanzen" href="/-geldfresser/"><div><div class="top"><span class="ico">💸</span><div class="tag">FINANZ-CHECK</span></div><h2>Geldfresser-Rechner</h2><p>Entlarve, wie viele Tausend Euro dich kleine Alltags-Gewohnheiten in 10 Jahren kosten.</p></div><span class="go">Rechner starten →</span></a>
-<a class="card" data-cat="finanzen" href="/-stundensatzrechner/"><div><div class="top"><span class="ico">💼</span><div class="tag">FREELANCE</span></div><h2>Stundensatz-Rechner</h2><p>Berechne in 30 Sekunden deinen fairen Netto-Stundensatz inkl. Steuern &amp; Fixkosten.</p></div><span class="go">Satz berechnen →</span></a>
-<a class="card" data-cat="finanzen" href="/Sparrechner/"><div><div class="top"><span class="ico">💰</span><div class="tag">BUDGET</span></div><h2>Sparziel-Rechner</h2><p>Gib Gehalt und Wunschziel ein und sieh sofort, in welchem Monat du dein Ziel erreichst.</p></div><span class="go">Ziel planen →</span></a>
+
+<a class="card" data-cat="tools" href="/ki-chat/">
+  <header class="card-head">
+    <div class="top"><span class="ico">🤖</span><span class="tags"><span class="tag-new">NEU</span><span class="tag">LOKALE KI</span></span></div>
+    <h2>diecksleo-AI Chat</h2>
+    <p>Dein eigener ChatGPT-Klon – läuft zu 100 % offline &amp; privat direkt auf deinem Gerät.</p>
+  </header>
+  <span class="go">KI starten →</span>
+</a>
+
+<a class="card" data-cat="tools" href="/focus-os/">
+  <header class="card-head">
+    <div class="top"><span class="ico">⚡</span><span class="tags"><span class="tag-hot">BELIEBT</span><span class="tag">PRODUKTIVITÄT</span></span></div>
+    <h2>FocusOS Workspace</h2>
+    <p>All-in-One Dashboard mit Kanban-Board, Fokus-Timer, Notizblock &amp; Dark Mode.</p>
+  </header>
+  <span class="go">App öffnen →</span>
+</a>
+
+<a class="card" data-cat="games" href="/Arena/">
+  <header class="card-head">
+    <div class="top"><span class="ico">🎮</span><span class="tag">MULTIPLAYER</span></div>
+    <h2>2-Spieler Party-Arena</h2>
+    <p>Zockt gemeinsam auf einem Handy – mit Splitscreen, Soundeffekten und Highscore-Jagd.</p>
+  </header>
+  <span class="go">Spiel starten →</span>
+</a>
+
+<a class="card" data-cat="games" href="/Gl-cksrad/">
+  <header class="card-head">
+    <div class="top"><span class="ico">🎡</span><span class="tag">ENTERTAINMENT</span></div>
+    <h2>Entscheidungs-Glücksrad</h2>
+    <p>Kein Streit mehr bei Essen, Filmwahl oder Haushalt – mit Klick-Sound &amp; eigenen Feldern.</p>
+  </header>
+  <span class="go">Rad drehen →</span>
+</a>
+
+<a class="card" data-cat="tools" href="/-geheimcode/">
+  <header class="card-head">
+    <div class="top"><span class="ico">🔐</span><span class="tag">PRIVACY</span></div>
+    <h2>Geheimcode-Tresor</h2>
+    <p>Verwandle Nachrichten mit deinem eigenen Geheimwort in unlesbare Codes für WhatsApp.</p>
+  </header>
+  <span class="go">Tresor öffnen →</span>
+</a>
+
+<section class="card" data-cat="finanzen" onclick="openAbo()">
+  <header class="card-head">
+    <div class="top"><span class="ico">📱</span><span class="tag">FIXKOSTEN</span></div>
+    <h2>Abo-Manager</h2>
+    <p>Behalte alle laufenden Abos im Blick und berechne deine echten Jahreskosten.</p>
+  </header>
+  <span class="go">Abos checken →</span>
+</section>
+
+<a class="card" data-cat="finanzen" href="/-geldfresser/">
+  <header class="card-head">
+    <div class="top"><span class="ico">💸</span><span class="tag">FINANZ-CHECK</span></div>
+    <h2>Geldfresser-Rechner</h2>
+    <p>Entlarve, wie viele Tausend Euro dich kleine Alltags-Gewohnheiten in 10 Jahren kosten.</p>
+  </header>
+  <span class="go">Rechner starten →</span>
+</a>
+
+<a class="card" data-cat="finanzen" href="/-stundensatzrechner/">
+  <header class="card-head">
+    <div class="top"><span class="ico">💼</span><span class="tag">FREELANCE</span></div>
+    <h2>Stundensatz-Rechner</h2>
+    <p>Berechne in 30 Sekunden deinen fairen Netto-Stundensatz inkl. Steuern &amp; Fixkosten.</p>
+  </header>
+  <span class="go">Satz berechnen →</span>
+</a>
+
+<a class="card" data-cat="finanzen" href="/Sparrechner/">
+  <header class="card-head">
+    <div class="top"><span class="ico">💰</span><span class="tag">BUDGET</span></div>
+    <h2>Sparziel-Rechner</h2>
+    <p>Gib Gehalt und Wunschziel ein und sieh sofort, in welchem Monat du dein Ziel erreichst.</p>
+  </header>
+  <span class="go">Ziel planen →</span>
+</a>
+
 </div>
 
 <a class="cta" href="https://buymeacoffee.com" target="_blank" rel="noopener">☕ Dir gefallen meine Projekte? Unterstütze meine Arbeit!</a>
